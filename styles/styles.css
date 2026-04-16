@@ -1,0 +1,117 @@
+/* Permet de faire tenir les padding & border dans les largeurs des boites */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* Fait tenir les images dans leur parent et enlève l'espacement en bottom */
+img {
+  display: block;
+  max-width:100%;
+}
+/* Enlève les bordures autour du body */
+body {
+  margin:0;
+  font-family: "Quicksand", sans-serif;
+}
+input, button {
+  padding:1rem;
+  border-radius:5px;
+  border:none;
+  font-family: "Quicksand", sans-serif;
+  transition: .3s all ease-in-out;
+}
+input {
+  border:1px solid lightgray;
+  &:focus {
+    outline:none;
+    border:1px solid crimson;
+  }
+}
+button {
+  border:2px solid crimson;
+  color:crimson;
+  cursor:pointer;
+  transition:.3s all ease-in-out;
+  background:#fff;
+  font-size: 1rem;
+  
+  &.active, &:hover {
+    background:crimson;
+    color:#fff;
+    border-color:rgb(167, 12, 43);
+    padding:1rem 1.5rem;
+  }
+}
+.app {
+  width: 80%;
+  margin:0 auto;
+  text-align: center;
+}
+h1 {
+  font-weight: normal;
+  font-size: 50px;
+}
+.hide {
+  display:none;
+}
+.movie-list {
+  padding:50px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  flex-wrap:wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.movie {
+  border:1px solid;
+  padding:1rem;
+  border-radius:5px;
+  box-shadow:0 0 15px rgba(0,0,0,0.05);
+  transition:.3s all ease-in-out;
+  position: relative;
+  &:hover {
+    border-color:rgb(48, 7, 15);
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    transform:scale(1.1);
+  }
+  &::before {
+    position: absolute;
+    top:0;
+    right: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+    transform:translateY(-50%);
+    background:#fff;
+    padding:2px 5px;
+    border-radius:5px;
+  }
+}
+.action {
+  border-color:rgb(255, 179, 118);
+  &::before {
+    content:"Action";
+    border:1px solid rgb(255, 179, 118);
+  }
+}
+.comedie {
+  border-color:rgb(152, 255, 118);
+  &::before {
+    content:"Comédie";
+    border:1px solid rgb(152, 255, 118);
+  }
+}
+.anim {
+  border-color:rgb(118, 212, 255);
+  &::before {
+    content:"Animation";
+    border:1px solid rgb(118, 212, 255);
+  }
+}
+.sci-fi {
+  border-color:rgb(255, 118, 225);
+  &::before {
+    content:"Sci-Fi";
+    border:1px solid rgb(255, 118, 225);
+  }
+}
